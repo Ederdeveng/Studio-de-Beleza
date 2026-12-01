@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Studio | Agendamento Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../StudioEmily/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">BELEZA & CUIDADO</span>
+      <h1>MEU STUDIO</h1>
+      <p class="subtitle">Cílios & Manicure com horário marcado</p>
+      <div class="divider"></div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Coluna 1: Catálogo de Serviços -->
+    <section class="card services-card">
+      <h2>Nossos Serviços</h2>
+      <p class="section-desc">Selecione um procedimento para iniciar seu agendamento.</p>
+
+      <div class="service-group">
+        <div class="pill-header">EXTENSÃO DE CÍLIOS</div>
+        <div class="service-list" id="cilios-list">
+          <button type="button" class="service-item" data-service="Colocação de Cílios" data-price="160.00" data-duration="2h">
+            <div>
+              <strong>Colocação de Cílios</strong>
+              <span>Aplicação completa fio a fio / volume</span>
+            </div>
+            <span class="price-tag">R$ 160,00</span>
+          </button>
+
+          <button type="button" class="service-item" data-service="Manutenção de Cílios" data-price="100.00" data-duration="1h30">
+            <div>
+              <strong>Manutenção de Cílios</strong>
+              <span>Reposição e higienização (até 21 dias)</span>
+            </div>
+            <span class="price-tag">R$ 100,00</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="service-group">
+        <div class="pill-header">MANICURE & UNHAS</div>
+        <div class="service-list" id="manicure-list">
+          <button type="button" class="service-item" data-service="Manicure Tradicional" data-price="45.00" data-duration="1h">
+            <div>
+              <strong>Manicure Tradicional</strong>
+              <span>Cuticulagem e esmaltação clássica</span>
+            </div>
+            <span class="price-tag">R$ 45,00</span>
+          </button>
+
+          <button type="button" class="service-item" data-service="Manicure com Esmaltação em Gel" data-price="85.00" data-duration="1h30">
+            <div>
+              <strong>Manicure com Esmaltação em Gel</strong>
+              <span>Alta durabilidade e brilho intenso</span>
+            </div>
+            <span class="price-tag">R$ 85,00</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coluna 2: Calendário e Formulário de Agendamento -->
+    <section class="card booking-card">
+      <h2>Agendar Horário</h2>
+      <p class="section-desc">Escolha a data, um horário livre e confirme seus dados.</p>
+
+      <!-- Navegação do Calendário -->
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <button type="button" id="prev-month" class="nav-btn" aria-label="Mês anterior">&lsaquo;</button>
+          <h3 id="month-year-label">Mês Ano</h3>
+          <button type="button" id="next-month" class="nav-btn" aria-label="Próximo mês">&rsaquo;</button>
+        </div>
+
+        <div class="weekdays">
+          <span>Dom</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+        </div>
+
+        <div class="calendar-days" id="calendar-days"></div>
+      </div>
+
+      <!-- Horários Disponíveis -->
+      <div class="slots-wrapper">
+        <label class="field-label">Horários disponíveis para <span id="selected-date-text">selecione uma data</span>:</label>
+        <div class="time-slots" id="time-slots"></div>
+      </div>
+
+      <!-- Formulário da Cliente -->
+      <form id="booking-form" class="booking-form">
+        <div class="summary-box" id="booking-summary">
+          <strong>Resumo:</strong> <span id="summary-text">Nenhum serviço selecionado</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="client-name">Seu Nome *</label>
+            <input type="text" id="client-name" placeholder="Ex: Ana Paula" required />
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">WhatsApp *</label>
+            <input type="tel" id="client-phone" placeholder="(11) 99999-9999" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+        <p id="form-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Seção de Agendamentos Salvos (Persistência Local) -->
+  <section class="container appointments-section">
+    <div class="card">
+      <div class="appointments-header">
+        <div>
+          <h2>Agendamentos Confirmados</h2>
+          <p class="section-desc">Registros salvos localmente neste navegador.</p>
+        </div>
+        <button type="button" id="clear-all-btn" class="btn-outline">Limpar Agenda</button>
+      </div>
+
+      <div id="appointments-list" class="appointments-list"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Meu Studio &bull; Atendimento com hora marcada</p>
+  </footer>
+
+  <script src="../StudioEmily/scriptsJS/script.js"></script>
+</body>
+</html>
